@@ -26,3 +26,4 @@ Substitua `https://madumirandavet.com.br/` em `index.html`, `robots.txt` e `site
 - SEO, Schema.org, Open Graph, sitemap, robots, favicon e manifesto
 - Google Analytics 4 configurado: `G-H991L6JWRG`
 - Scroll reveal, microinterações e suporte a movimento reduzido
+- Faixa de benefícios com rolagem lateral contínua e adaptada ao celular
