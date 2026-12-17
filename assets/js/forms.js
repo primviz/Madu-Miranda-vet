@@ -1,11 +1,4 @@
 const form = document.querySelector('#whatsapp-form');
-const phone = document.querySelector('#telefone');
-phone.addEventListener('input', e => {
-  let value = e.target.value.replace(/\D/g, '').slice(0, 11);
-  if (value.length > 7) value = value.replace(/^(\d{2})(\d{5})(\d+)/, '($1) $2-$3');
-  else if (value.length > 2) value = value.replace(/^(\d{2})(\d+)/, '($1) $2');
-  e.target.value = value;
-});
 function showError(el, message) {
   const field = el.closest('.field');
   field.classList.toggle('error', Boolean(message));
@@ -28,10 +21,6 @@ form.addEventListener('submit', e => {
     showError(el, ok ? '' : 'Preencha este campo.');
     if (!ok) valid = false;
   });
-  const digits = phone.value.replace(/\D/g, '');
-  if (digits.length < 10 || digits.length > 11) {
-    showError(phone, 'Digite um WhatsApp com DDD válido.'); valid = false;
-  }
   const weight = form.elements.peso;
   const rawWeight = weight.value.trim();
   const numericWeight = Number(rawWeight.replace(',', '.'));
@@ -46,16 +35,15 @@ form.addEventListener('submit', e => {
   const lines = [
     'Olá, Dra. Madu! Vim pelo site e gostaria de solicitar um atendimento.', '',
     `*Nome:* ${data.get('nome').trim()}`,
-    `*WhatsApp:* ${data.get('telefone')}`,
     `*Bairro:* ${data.get('bairro').trim()}`,
-    `*Nome do pet:* ${data.get('pet').trim()}`,
-    `*Idade do pet:* ${data.get('idade').trim()}`,
+    data.get('pet').trim() ? `*Nome do pet:* ${data.get('pet').trim()}` : null,
+    data.get('idade').trim() ? `*Idade do pet:* ${data.get('idade').trim()}` : null,
     `*Espécie:* ${data.get('especie')}`,
     `*Raça:* ${data.get('raca').trim()}`,
     `*Peso:* ${rawWeight ? rawWeight + ' kg' : 'Não informado (opcional)'}`,
     `*Serviço:* ${data.get('servico')}`,
     `*Informações adicionais:* ${data.get('mensagem').trim() || 'Não informado'}`
-  ];
+  ].filter(line => line !== null);
   // Este evento mede o envio validado para o WhatsApp, sem dados pessoais.
   if (typeof gtag === 'function') gtag('event', 'lead_whatsapp', {
     event_category: 'contato', event_label: 'Formulário WhatsApp', service: data.get('servico')
