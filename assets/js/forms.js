@@ -23,13 +23,10 @@ form.addEventListener('submit', e => {
   });
   const weight = form.elements.peso;
   const rawWeight = weight.value.trim();
-  const numericWeight = Number(rawWeight.replace(',', '.'));
-  if (rawWeight && (!/^\d+(?:[.,]\d+)?$/.test(rawWeight) || numericWeight <= 0)) {
-    showError(weight, 'Informe um peso maior que zero em kg ou deixe em branco.'); valid = false;
-  } else {
-    showError(weight, '');
-    document.querySelector('#peso-ajuda').textContent = 'Não obrigatório. Informe se souber.';
-  }
+  // Peso é opcional e nunca trava o envio: "4", "4kg", "4,5 kg" viram "4 kg"; outro texto vai como foi digitado.
+  const weightMatch = rawWeight.match(/^(\d+(?:[.,]\d+)?)\s*(?:kg|kgs|quilos?|k)?\.?$/i);
+  const weightText = !rawWeight ? 'Não informado (opcional)' : weightMatch ? `${weightMatch[1]} kg` : rawWeight;
+  showError(weight, '');
   if (!valid) { form.querySelector('.error input, .error select')?.focus(); return; }
   const data = new FormData(form);
   const lines = [
@@ -40,7 +37,7 @@ form.addEventListener('submit', e => {
     data.get('idade').trim() ? `*Idade do pet:* ${data.get('idade').trim()}` : null,
     `*Espécie:* ${data.get('especie')}`,
     `*Raça:* ${data.get('raca').trim()}`,
-    `*Peso:* ${rawWeight ? rawWeight + ' kg' : 'Não informado (opcional)'}`,
+    `*Peso:* ${weightText}`,
     `*Serviço:* ${data.get('servico')}`,
     `*Informações adicionais:* ${data.get('mensagem').trim() || 'Não informado'}`
   ].filter(line => line !== null);
