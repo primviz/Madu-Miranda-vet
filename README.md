@@ -62,3 +62,9 @@ Substitua `https://madumirandavet.com.br/` em `index.html`, `robots.txt` e `site
 - Campo obrigatório “Idade do pet”, aceitando meses ou anos por escrito, incluído na mensagem enviada ao WhatsApp.
 - Texto alterado para “Veterinária a domicílio”, também no título da página.
 - Validação: imagens únicas no HTML, idade obrigatória e presente na mensagem, referências locais e JavaScript conferidos.
+
+## Versão 7 (19/12/2026)
+
+- Endereço oficial corrigido para https://madumirandavet.primviz.com.br/ no canonical, no robots.txt e no sitemap.xml. Antes apontava para madumirandavet.com.br, que não existe.
+- Prévia de link (WhatsApp/Instagram): og:url incluído e og:image com endereço completo.
+- Nenhuma mudança visual. GA4 G-H991L6JWRG e evento lead_whatsapp preservados.
