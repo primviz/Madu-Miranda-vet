@@ -71,3 +71,6 @@ Substitua `https://madumirandavet.com.br/` em `index.html`, `robots.txt` e `site
 
 ## Versão 8 (19/12/2026)
 - Campo de peso não trava mais o formulário: aceita "4", "4kg", "4,5 kg" e qualquer outro texto. Antes, "4kg" dava erro.
+
+## Versão 9 (24/12/2026)
+- Opção "Hospedagem" incluída no campo de serviço do formulário ("Como podemos ajudar?").
